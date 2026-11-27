@@ -1,0 +1,50 @@
+<resources>
+    <string name="app_name">StudentHub</string>
+    <string name="dashboard_subtitle">StudentHub Dashboard</string>
+    <string name="welcome_default">Bienvenue 👋</string>
+    <string name="welcome_format">Bienvenue, %1$s 👋</string>
+    <string name="btn_logout">Se déconnecter</string>
+    <string name="logout_success">Déconnexion réussie</string>
+
+    <!-- Summary Stats -->
+    <string name="stat_tasks_title">Tâches en cours</string>
+    <string name="stat_tasks_value">4</string>
+    <string name="stat_deadlines_title">Échéances proches</string>
+    <string name="stat_deadlines_value">2</string>
+
+    <!-- Sections -->
+    <string name="section_subjects">📚 Mes Matières</string>
+    <string name="section_tasks">✅ Mes Tâches</string>
+    <string name="section_deadlines">⏳ Prochaines Échéances</string>
+
+    <!-- Subjects -->
+    <string name="subject_mobile">Développement Mobile</string>
+    <string name="subject_mobile_code">INF301</string>
+    <string name="subject_se">Génie Logiciel</string>
+    <string name="subject_se_code">INF302</string>
+    <string name="subject_db">Bases de Données</string>
+    <string name="subject_db_code">INF303</string>
+
+    <!-- Tasks -->
+    <string name="task_1_title">TP Android Navigation</string>
+    <string name="task_1_status">En cours</string>
+    <string name="task_2_title">Rapport de Stage</string>
+    <string name="task_2_status">À faire</string>
+    <string name="task_3_title">Projet Base de Données</string>
+    <string name="task_3_status">Terminé</string>
+
+    <!-- Deadlines -->
+    <string name="deadline_1_title">Examen Partiel Mobile</string>
+    <string name="deadline_1_date">J-2 (Vendredi)</string>
+    <string name="deadline_2_title">Remise TP SQL</string>
+    <string name="deadline_2_date">J-5 (Mardi)</string>
+
+    <!-- Quick Navigation Actions -->
+    <string name="nav_home">Accueil</string>
+    <string name="nav_matieres">Matières</string>
+    <string name="nav_taches">Tâches</string>
+    <string name="nav_profile">Profil</string>
+    <string name="toast_nav_matieres">Ouverture du module Matières...</string>
+    <string name="toast_nav_taches">Ouverture du module Tâches...</string>
+    <string name="toast_nav_profile">Ouverture du Profil...</string>
+</resources>
