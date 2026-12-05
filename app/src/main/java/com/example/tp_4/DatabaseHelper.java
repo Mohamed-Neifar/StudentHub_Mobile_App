@@ -164,10 +164,8 @@ public class DatabaseHelper extends SQLiteOpenHelper {
                 new String[]{email},
                 null, null, null);
 
-        boolean exists = (cursor != null && cursor.getCount() > 0);
-        if (cursor != null) {
-            cursor.close();
-        }
+        boolean exists = cursor.getCount() > 0;
+        cursor.close();
         return exists;
     }
 
@@ -209,7 +207,7 @@ public class DatabaseHelper extends SQLiteOpenHelper {
                 new String[]{email},
                 null, null, null);
 
-        if (cursor != null && cursor.moveToFirst()) {
+        if (cursor.moveToFirst()) {
             int id = cursor.getInt(cursor.getColumnIndexOrThrow(COLUMN_ID));
             String nom = cursor.getString(cursor.getColumnIndexOrThrow(COLUMN_NOM));
             String prenom = cursor.getString(cursor.getColumnIndexOrThrow(COLUMN_PRENOM));
@@ -235,7 +233,7 @@ public class DatabaseHelper extends SQLiteOpenHelper {
                 new String[]{String.valueOf(userId)},
                 null, null, null);
 
-        if (cursor != null && cursor.moveToFirst()) {
+        if (cursor.moveToFirst()) {
             int id = cursor.getInt(cursor.getColumnIndexOrThrow(COLUMN_ID));
             String nom = cursor.getString(cursor.getColumnIndexOrThrow(COLUMN_NOM));
             String prenom = cursor.getString(cursor.getColumnIndexOrThrow(COLUMN_PRENOM));
@@ -281,7 +279,7 @@ public class DatabaseHelper extends SQLiteOpenHelper {
                 new String[]{email},
                 null, null, null);
 
-        if (cursor != null && cursor.moveToFirst()) {
+        if (cursor.moveToFirst()) {
             userId = cursor.getInt(cursor.getColumnIndexOrThrow(COLUMN_ID));
             cursor.close();
         }
@@ -302,7 +300,7 @@ public class DatabaseHelper extends SQLiteOpenHelper {
                 new String[]{String.valueOf(userId)},
                 null, null, null);
 
-        if (cursor != null && cursor.moveToFirst()) {
+        if (cursor.moveToFirst()) {
             count = cursor.getInt(0);
             cursor.close();
         }
@@ -318,7 +316,7 @@ public class DatabaseHelper extends SQLiteOpenHelper {
                 new String[]{String.valueOf(userId)},
                 null, null, null);
 
-        if (cursor != null && cursor.moveToFirst()) {
+        if (cursor.moveToFirst()) {
             count = cursor.getInt(0);
             cursor.close();
         }
@@ -334,7 +332,7 @@ public class DatabaseHelper extends SQLiteOpenHelper {
                 new String[]{String.valueOf(userId)},
                 null, null, null);
 
-        if (cursor != null && cursor.moveToFirst()) {
+        if (cursor.moveToFirst()) {
             count = cursor.getInt(0);
             cursor.close();
         }
@@ -350,7 +348,7 @@ public class DatabaseHelper extends SQLiteOpenHelper {
                 new String[]{String.valueOf(userId)},
                 null, null, null);
 
-        if (cursor != null && cursor.moveToFirst()) {
+        if (cursor.moveToFirst()) {
             count = cursor.getInt(0);
             cursor.close();
         }
@@ -366,7 +364,7 @@ public class DatabaseHelper extends SQLiteOpenHelper {
                 new String[]{String.valueOf(userId)},
                 null, null, null);
 
-        if (cursor != null && cursor.moveToFirst()) {
+        if (cursor.moveToFirst()) {
             count = cursor.getInt(0);
             cursor.close();
         }
@@ -392,7 +390,7 @@ public class DatabaseHelper extends SQLiteOpenHelper {
                 null, null, COLUMN_MATIERE_NOM + " ASC",
                 String.valueOf(limit));
 
-        if (cursor != null && cursor.moveToFirst()) {
+        if (cursor.moveToFirst()) {
             do {
                 int id = cursor.getInt(cursor.getColumnIndexOrThrow(COLUMN_MATIERE_ID));
                 int uId = cursor.getInt(cursor.getColumnIndexOrThrow(COLUMN_MATIERE_USER_ID));
@@ -421,7 +419,7 @@ public class DatabaseHelper extends SQLiteOpenHelper {
                 null, null, COLUMN_TACHE_STATUT + " ASC, " + COLUMN_TACHE_DATE_ECHEANCE + " ASC",
                 String.valueOf(limit));
 
-        if (cursor != null && cursor.moveToFirst()) {
+        if (cursor.moveToFirst()) {
             do {
                 int id = cursor.getInt(cursor.getColumnIndexOrThrow(COLUMN_TACHE_ID));
                 int uId = cursor.getInt(cursor.getColumnIndexOrThrow(COLUMN_TACHE_USER_ID));
@@ -469,7 +467,7 @@ public class DatabaseHelper extends SQLiteOpenHelper {
                 new String[]{String.valueOf(userId)},
                 null, null, COLUMN_MATIERE_NOM + " ASC");
 
-        if (cursor != null && cursor.moveToFirst()) {
+        if (cursor.moveToFirst()) {
             do {
                 int id = cursor.getInt(cursor.getColumnIndexOrThrow(COLUMN_MATIERE_ID));
                 int uId = cursor.getInt(cursor.getColumnIndexOrThrow(COLUMN_MATIERE_USER_ID));
@@ -497,7 +495,7 @@ public class DatabaseHelper extends SQLiteOpenHelper {
                 new String[]{String.valueOf(matiereId)},
                 null, null, null);
 
-        if (cursor != null && cursor.moveToFirst()) {
+        if (cursor.moveToFirst()) {
             int id = cursor.getInt(cursor.getColumnIndexOrThrow(COLUMN_MATIERE_ID));
             int uId = cursor.getInt(cursor.getColumnIndexOrThrow(COLUMN_MATIERE_USER_ID));
             String nom = cursor.getString(cursor.getColumnIndexOrThrow(COLUMN_MATIERE_NOM));
@@ -563,7 +561,7 @@ public class DatabaseHelper extends SQLiteOpenHelper {
                 new String[]{String.valueOf(userId)},
                 null, null, COLUMN_TACHE_DATE_ECHEANCE + " ASC");
 
-        if (cursor != null && cursor.moveToFirst()) {
+        if (cursor.moveToFirst()) {
             do {
                 int id = cursor.getInt(cursor.getColumnIndexOrThrow(COLUMN_TACHE_ID));
                 int uId = cursor.getInt(cursor.getColumnIndexOrThrow(COLUMN_TACHE_USER_ID));
@@ -593,7 +591,7 @@ public class DatabaseHelper extends SQLiteOpenHelper {
                 new String[]{String.valueOf(taskId)},
                 null, null, null);
 
-        if (cursor != null && cursor.moveToFirst()) {
+        if (cursor.moveToFirst()) {
             int id = cursor.getInt(cursor.getColumnIndexOrThrow(COLUMN_TACHE_ID));
             int uId = cursor.getInt(cursor.getColumnIndexOrThrow(COLUMN_TACHE_USER_ID));
             int mId = cursor.getInt(cursor.getColumnIndexOrThrow(COLUMN_TACHE_MATIERE_ID));
@@ -673,7 +671,7 @@ public class DatabaseHelper extends SQLiteOpenHelper {
                 new String[]{String.valueOf(userId), jour},
                 null, null, COLUMN_SEANCE_HEURE_DEBUT + " ASC");
 
-        if (cursor != null && cursor.moveToFirst()) {
+        if (cursor.moveToFirst()) {
             do {
                 int id = cursor.getInt(cursor.getColumnIndexOrThrow(COLUMN_SEANCE_ID));
                 int uId = cursor.getInt(cursor.getColumnIndexOrThrow(COLUMN_SEANCE_USER_ID));
@@ -702,7 +700,7 @@ public class DatabaseHelper extends SQLiteOpenHelper {
                 new String[]{String.valueOf(seanceId)},
                 null, null, null);
 
-        if (cursor != null && cursor.moveToFirst()) {
+        if (cursor.moveToFirst()) {
             int id = cursor.getInt(cursor.getColumnIndexOrThrow(COLUMN_SEANCE_ID));
             int uId = cursor.getInt(cursor.getColumnIndexOrThrow(COLUMN_SEANCE_USER_ID));
             int mId = cursor.getInt(cursor.getColumnIndexOrThrow(COLUMN_SEANCE_MATIERE_ID));
@@ -766,7 +764,7 @@ public class DatabaseHelper extends SQLiteOpenHelper {
                 new String[]{String.valueOf(userId)},
                 null, null, COLUMN_NOTE_ID + " DESC");
 
-        if (cursor != null && cursor.moveToFirst()) {
+        if (cursor.moveToFirst()) {
             do {
                 int id = cursor.getInt(cursor.getColumnIndexOrThrow(COLUMN_NOTE_ID));
                 int uId = cursor.getInt(cursor.getColumnIndexOrThrow(COLUMN_NOTE_USER_ID));

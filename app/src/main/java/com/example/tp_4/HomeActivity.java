@@ -6,7 +6,7 @@ import android.graphics.Paint;
 import android.os.Bundle;
 import android.view.View;
 import android.view.ViewGroup;
-import android.widget.Button;
+import android.widget.FrameLayout;
 import android.widget.LinearLayout;
 import android.widget.TextView;
 import android.widget.Toast;
@@ -25,8 +25,7 @@ public class HomeActivity extends AppCompatActivity {
     private TextView tvWelcomeHome, tvStatTasks, tvStatDeadlines;
     private TextView tvEmptyMatieresHome, tvEmptyTasksHome;
     private LinearLayout llMatieresContainer, llTasksContainer;
-    private LinearLayout btnLogoutHome;
-    private Button btnNavMatieres, btnNavTaches, btnNavEmploiDuTemps, btnNavPomodoro;
+    private FrameLayout btnMoreActivities, btnNotifications;
     private BottomNavigationView bottomNavigation;
 
     private DatabaseHelper dbHelper;
@@ -56,11 +55,8 @@ public class HomeActivity extends AppCompatActivity {
         llMatieresContainer = findViewById(R.id.llMatieresContainer);
         llTasksContainer = findViewById(R.id.llTasksContainer);
 
-        btnLogoutHome = findViewById(R.id.btnLogoutHome);
-        btnNavMatieres = findViewById(R.id.btnNavMatieres);
-        btnNavTaches = findViewById(R.id.btnNavTaches);
-        btnNavEmploiDuTemps = findViewById(R.id.btnNavEmploiDuTemps);
-        btnNavPomodoro = findViewById(R.id.btnNavPomodoro);
+        btnMoreActivities = findViewById(R.id.btnMoreActivities);
+        btnNotifications = findViewById(R.id.btnNotifications);
         bottomNavigation = findViewById(R.id.bottomNavigation);
 
         // Retrieve user session info
@@ -89,15 +85,19 @@ public class HomeActivity extends AppCompatActivity {
             tvWelcomeHome.setText(getString(R.string.welcome_default));
         }
 
-        // Logout listener
-        if (btnLogoutHome != null) {
-            btnLogoutHome.setOnClickListener(v -> {
-                UserSession.clearSession(this);
-                Toast.makeText(this, getString(R.string.logout_success), Toast.LENGTH_SHORT).show();
-                Intent intent = new Intent(HomeActivity.this, LoginActivity.class);
+        // Top Action Listeners
+        if (btnMoreActivities != null) {
+            btnMoreActivities.setOnClickListener(v -> {
+                Intent intent = new Intent(HomeActivity.this, MoreActivitiesActivity.class);
+                if (userEmail != null) intent.putExtra("USER_EMAIL", userEmail);
                 startActivity(intent);
-                finish();
             });
+        }
+
+        if (btnNotifications != null) {
+            btnNotifications.setOnClickListener(v ->
+                    Toast.makeText(this, "Notifications (Bientôt disponible)", Toast.LENGTH_SHORT).show()
+            );
         }
 
         // Bottom Navigation View listener
@@ -124,47 +124,6 @@ public class HomeActivity extends AppCompatActivity {
                     return true;
                 }
                 return false;
-            });
-        }
-
-        // Navigation Quick Action listeners
-        if (btnNavMatieres != null) {
-            btnNavMatieres.setOnClickListener(v -> {
-                if (bottomNavigation != null) {
-                    bottomNavigation.setSelectedItemId(R.id.nav_matieres);
-                } else {
-                    Intent intent = new Intent(HomeActivity.this, MatiereListActivity.class);
-                    if (userEmail != null) intent.putExtra("USER_EMAIL", userEmail);
-                    startActivity(intent);
-                }
-            });
-        }
-
-        if (btnNavTaches != null) {
-            btnNavTaches.setOnClickListener(v -> {
-                if (bottomNavigation != null) {
-                    bottomNavigation.setSelectedItemId(R.id.nav_tasks);
-                } else {
-                    Intent intent = new Intent(HomeActivity.this, TaskListActivity.class);
-                    if (userEmail != null) intent.putExtra("USER_EMAIL", userEmail);
-                    startActivity(intent);
-                }
-            });
-        }
-
-        if (btnNavEmploiDuTemps != null) {
-            btnNavEmploiDuTemps.setOnClickListener(v -> {
-                Intent intent = new Intent(HomeActivity.this, EmploiDuTempsActivity.class);
-                if (userEmail != null) intent.putExtra("USER_EMAIL", userEmail);
-                startActivity(intent);
-            });
-        }
-
-        if (btnNavPomodoro != null) {
-            btnNavPomodoro.setOnClickListener(v -> {
-                Intent intent = new Intent(HomeActivity.this, PomodoroActivity.class);
-                if (userEmail != null) intent.putExtra("USER_EMAIL", userEmail);
-                startActivity(intent);
             });
         }
     }
